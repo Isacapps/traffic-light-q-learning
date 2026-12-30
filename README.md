@@ -32,15 +32,28 @@ The corrected version uses lighter traffic, and a reward equal to minus all the 
 
 ![When each agent switches the light](images/learned_policy.png)
 
+## Changing the parameters
+
+| Variation | Average queue |
+|---|---|
+| Base model (alpha 0.1, gamma 0.9) | 3.14 |
+| Cars leaving follow a Poisson distribution | 3.22 |
+| Higher learning rate (alpha 0.8) | 3.97 |
+| Lower discount factor (gamma 0.2) | 11.72 |
+
+With gamma 0.2 the light never switches. With alpha 0.8 it does worse than the fixed-time light.
+
 ## Limitations
 
+- The deep Q-learning code in the slides is a possible next step: it has no results and is not in this repository.
 - A small simulation, not real traffic data: one intersection, at most 11 cars per queue.
 - Switching takes no time (no yellow light), which favours frequent switching.
 - The corrected agent was tested only with light traffic and with the original heavy traffic, where it also stops switching.
 
 ## Files
 
-- `traffic_light_q_learning.ipynb`: simulation, training, comparison and charts
+- `traffic_light_q_learning.ipynb`: simulation, training, comparison, parameter variations and charts
+- `presentation.pdf`: slides, updated with the corrected results
 - `requirements.txt`: Python packages
 
 ## Authors
